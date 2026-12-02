@@ -100,7 +100,8 @@ section.block{padding:20px 0 2px}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
 .card ul li{margin:2px 0}
 .card-foot{margin-top:auto;display:flex;gap:8px;align-items:center;padding-top:8px;flex-wrap:wrap;justify-content:flex-end}
-.card-foot .save-btn{margin-left:auto}
+.card-foot .time-label{order:1;margin-right:auto}
+.card-foot .save-btn{order:2}
 .save-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:700;line-height:1.5}
 .save-btn.saved{background:var(--green);color:#fff;border-color:var(--green)}
 html[data-theme="dark"] .save-btn.saved{color:#0b0f0c}
@@ -291,12 +292,12 @@ html[data-theme="dark"] .search-btn{color:#0b0f0c}
   <section class="block" id="live" data-views="home live">
     <div class="sec-head">
       <div><h2>সাম্প্রতিক ঘটনাবলি <span class="live-dot"><i></i>LIVE</span></h2>
-      <p>প্রতিদিনের বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ ঘটনা — সবার জন্য। কর্নারের রিফ্রেশ বোতাম চাপলে নতুন কার্ড আসবে।</p></div>
+      <p>প্রতিদিনের বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ ঘটনা — সবার জন্য। কর্নারের রিফ্রেশ বোতাম চাপলে নতুন কার্ড আসবে।</p><p class="time-label" style="margin-top:2px">এই সেকশনটা প্রতিদিন আপডেট হবে।</p></div>
       <button class="sec-refresh" data-rotate="liveGrid" aria-label="সাম্প্রতিক ঘটনাবলি রিফ্রেশ" title="নতুন কার্ড দেখো"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
     </div>
     <div class="grid" id="liveGrid">
-      <article class="card searchable"><span class="tag red">বাংলাদেশ · সাম্প্রতিক</span><h3>সাম্প্রতিক বাংলাদেশ — যেভাবে পড়বে</h3><p>গত ৬–১২ মাসের জাতীয় ঘটনা, নতুন নিয়োগ ও পদ, জাতীয় পুরস্কার, বড় প্রকল্পের অগ্রগতি, খেলাধুলার ফল — তারিখসহ নোট করো। “সম্প্রতি…” ঘটনাগুলো জানতে এখান থেকেই শুরু করো।</p><div class="card-foot"><button class="save-btn" data-save="সাম্প্রতিক বাংলাদেশ — পড়ার পদ্ধতি|Live Current Affairs">Save</button><span class="time-label">প্রতিদিন আপডেট হবে</span></div></article>
-      <article class="card searchable"><span class="tag red">বিশ্ব · সাম্প্রতিক</span><h3>সাম্প্রতিক বিশ্ব — যেভাবে পড়বে</h3><p>আন্তর্জাতিক সম্মেলন, নতুন রাষ্ট্রপ্রধান, যুদ্ধ ও শান্তিচুক্তি, Nobel ও বড় পুরস্কার, বিশ্বকাপ-অলিম্পিকের ফল — দেশের নামের সঙ্গে ঘটনা জুড়ে মনে রাখো, শুধু ঘটনা মুখস্থ কোরো না।</p><div class="card-foot"><button class="save-btn" data-save="সাম্প্রতিক বিশ্ব — পড়ার পদ্ধতি|Live Current Affairs">Save</button><span class="time-label">প্রতিদিন আপডেট হবে</span></div></article>
+      <article class="card searchable"><span class="tag red">বাংলাদেশ · সাম্প্রতিক</span><h3>সাম্প্রতিক বাংলাদেশ — যেভাবে পড়বে</h3><p>গত ৬–১২ মাসের জাতীয় ঘটনা, নতুন নিয়োগ ও পদ, জাতীয় পুরস্কার, বড় প্রকল্পের অগ্রগতি, খেলাধুলার ফল — তারিখসহ নোট করো। “সম্প্রতি…” ঘটনাগুলো জানতে এখান থেকেই শুরু করো।</p><div class="card-foot"><button class="save-btn" data-save="সাম্প্রতিক বাংলাদেশ — পড়ার পদ্ধতি|Live Current Affairs">Save</button></div></article>
+      <article class="card searchable"><span class="tag red">বিশ্ব · সাম্প্রতিক</span><h3>সাম্প্রতিক বিশ্ব — যেভাবে পড়বে</h3><p>আন্তর্জাতিক সম্মেলন, নতুন রাষ্ট্রপ্রধান, যুদ্ধ ও শান্তিচুক্তি, Nobel ও বড় পুরস্কার, বিশ্বকাপ-অলিম্পিকের ফল — দেশের নামের সঙ্গে ঘটনা জুড়ে মনে রাখো, শুধু ঘটনা মুখস্থ কোরো না।</p><div class="card-foot"><button class="save-btn" data-save="সাম্প্রতিক বিশ্ব — পড়ার পদ্ধতি|Live Current Affairs">Save</button></div></article>
       <article class="card searchable"><span class="tag red">Daily GK · আজকের</span><h3>আজকের ৩টি মনে রাখার মতো তথ্য</h3><p>১) বাংলাদেশের সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২, কার্যকর ১৬ ডিসেম্বর ১৯৭২। ২) SAARC-এর সদর দপ্তর নেপালের কাঠমান্ডুতে। ৩) পদ্মা সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার।</p><div class="card-foot"><button class="save-btn" data-save="আজকের ৩টি তথ্য — সংবিধান, SAARC, পদ্মা সেতু|Daily GK">Save</button><span class="time-label">Daily GK</span></div></article>
       <article class="card searchable"><span class="tag red">বাংলাদেশ · অর্থনীতি</span><h3>আজকের ফোকাস: রপ্তানি ও রেমিট্যান্স</h3><p>তৈরি পোশাক (RMG) বাংলাদেশের প্রধান রপ্তানি খাত, আর প্রবাসী আয় (রেমিট্যান্স) অর্থনীতির দ্বিতীয় বড় স্তম্ভ। দুটোর সর্বশেষ পরিসংখ্যান সাম্প্রতিক প্রশ্নে বারবার আসে — সংখ্যাটা মাস ধরে নোট রাখো।</p><div class="card-foot"><button class="save-btn" data-save="ফোকাস: রপ্তানি ও রেমিট্যান্স|Live Current Affairs">Save</button><span class="time-label">আজকের ফোকাস</span></div></article>
       <article class="card searchable"><span class="tag red">বিশ্ব · পরিবেশ</span><h3>আজকের ফোকাস: জলবায়ু সম্মেলন (COP)</h3><p>প্রতি বছর জাতিসংঘের জলবায়ু সম্মেলন (COP) বসে — কোন দেশে বসছে, কী সিদ্ধান্ত হলো, বাংলাদেশের অবস্থান কী — এই তিনটা জানলেই সাম্প্রতিক পরিবেশ-প্রশ্নের উত্তর তৈরি।</p><div class="card-foot"><button class="save-btn" data-save="ফোকাস: জলবায়ু সম্মেলন COP|Live Current Affairs">Save</button><span class="time-label">আজকের ফোকাস</span></div></article>
@@ -681,7 +682,7 @@ var I18N = {
 'প্রতিদিনের বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ ঘটনা — সবার জন্য। কর্নারের রিফ্রেশ বোতাম চাপলে নতুন কার্ড আসবে।':'Important daily events from Bangladesh and the world — for everyone. Tap the corner refresh button for new cards.',
 'বাংলাদেশ · সাম্প্রতিক':'Bangladesh · Recent','সাম্প্রতিক বাংলাদেশ — যেভাবে পড়বে':'Recent Bangladesh — how to study it',
 'গত ৬–১২ মাসের জাতীয় ঘটনা, নতুন নিয়োগ ও পদ, জাতীয় পুরস্কার, বড় প্রকল্পের অগ্রগতি, খেলাধুলার ফল — তারিখসহ নোট করো। “সম্প্রতি…” ঘটনাগুলো জানতে এখান থেকেই শুরু করো।':'Note down national events of the last 6–12 months, new appointments and posts, national awards, progress of big projects and sports results — with dates. Start here for everything “recent”.',
-'প্রতিদিন আপডেট হবে':'Updated daily','বিশ্ব · সাম্প্রতিক':'World · Recent','সাম্প্রতিক বিশ্ব — যেভাবে পড়বে':'Recent World — how to study it',
+'প্রতিদিন আপডেট হবে':'Updated daily','এই সেকশনটা প্রতিদিন আপডেট হবে।':'This section is updated every day.','বিশ্ব · সাম্প্রতিক':'World · Recent','সাম্প্রতিক বিশ্ব — যেভাবে পড়বে':'Recent World — how to study it',
 'আন্তর্জাতিক সম্মেলন, নতুন রাষ্ট্রপ্রধান, যুদ্ধ ও শান্তিচুক্তি, Nobel ও বড় পুরস্কার, বিশ্বকাপ-অলিম্পিকের ফল — দেশের নামের সঙ্গে ঘটনা জুড়ে মনে রাখো, শুধু ঘটনা মুখস্থ কোরো না।':'International summits, new heads of state, wars and peace deals, Nobel and other big awards, World Cup and Olympic results — remember each event together with its country, do not just memorise the event alone.',
 'Daily GK · আজকের':'Daily GK · Today','আজকের ৩টি মনে রাখার মতো তথ্য':'3 facts to remember today',
 '১) বাংলাদেশের সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২, কার্যকর ১৬ ডিসেম্বর ১৯৭২। ২) SAARC-এর সদর দপ্তর নেপালের কাঠমান্ডুতে। ৩) পদ্মা সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার।':'1) The Constitution of Bangladesh was adopted on 4 November 1972 and came into force on 16 December 1972. 2) The SAARC headquarters is in Kathmandu, Nepal. 3) The Padma Bridge is 6.15 km long.',
