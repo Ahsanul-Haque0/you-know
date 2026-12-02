@@ -39,8 +39,10 @@ p{margin:0}
 .topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
-html[data-theme="dark"] .brand-mark{color:#0b0f0c}
+.brand-mark{width:46px;height:46px;border-radius:12px;background:#14532d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;box-shadow:0 2px 8px rgba(20,83,45,.35);border:2px solid #14532d}
+.brand-mark svg{width:27px;height:27px}
+.brand-mark svg *{stroke-width:2.6}
+html[data-theme="dark"] .brand-mark{color:#fff;background:#1a6b3c;border-color:#1a6b3c}
 .brand b{font-size:1.15rem;display:block;line-height:1.1}
 .brand span{font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .demo-badge{font-size:.68rem;background:var(--amber-bg);color:var(--amber);border:1px solid currentColor;padding:2px 7px;border-radius:999px;font-weight:700;vertical-align:middle}
@@ -97,8 +99,9 @@ section.block{padding:20px 0 2px}
 .card p{color:var(--muted);font-size:.93rem}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
 .card ul li{margin:2px 0}
-.card-foot{margin-top:auto;display:flex;gap:8px;align-items:center;padding-top:8px;flex-wrap:wrap}
-.save-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:700}
+.card-foot{margin-top:auto;display:flex;gap:8px;align-items:center;padding-top:8px;flex-wrap:wrap;justify-content:flex-end}
+.card-foot .time-label{margin-right:auto}
+.save-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:700;line-height:1.5}
 .save-btn.saved{background:var(--green);color:#fff;border-color:var(--green)}
 html[data-theme="dark"] .save-btn.saved{color:#0b0f0c}
 .time-label{font-size:.78rem;color:var(--muted)}
@@ -183,7 +186,8 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding:18px 0 28px;colo
 .view-title h2{font-size:1.3rem}
 .view-title button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--ink)}
 @media(max-width:820px){.grid{grid-template-columns:1fr 1fr}.glance-grid{grid-template-columns:1fr 1fr}.pattern{grid-template-columns:1fr}}
-@media(max-width:560px){.grid,.grid2{grid-template-columns:1fr}.glance-grid{grid-template-columns:1fr}.brand span{display:none}.cal-day{min-height:44px}}
+@media(max-width:560px){.grid,.grid2{grid-template-columns:1fr 1fr;gap:9px}.glance-grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:11px 12px;gap:6px}.card h3{font-size:.98rem}.card p,.card ul{font-size:.85rem}.brand span{display:none}.cal-day{min-height:44px}.nav{gap:7px}}
+@media(max-width:370px){.grid,.grid2{grid-template-columns:1fr}.glance-grid{grid-template-columns:1fr}}
 
 .ic{width:19px;height:19px;flex:none}
 .pill-btn{display:inline-flex;align-items:center;gap:7px}
@@ -471,18 +475,18 @@ html[data-theme="dark"] .search-btn{color:#0b0f0c}
   <div data-views="profile">
     <div class="profile-panel open" id="profile">
       <div class="profile-hero">
-        <div class="avatar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+        <div class="avatar" id="avatarBox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
         <div>
           <h2 style="font-size:1.4rem">আমার প্রোফাইল</h2>
-          <p class="time-label" id="loginState">লগইন করা হয়নি (ডেমো)</p>
+          <p class="time-label" id="loginState">লগইন করা হয়নি</p>
           <div class="profile-stats"><span id="statSaved">সেভ করা: ০টি</span><span>Daily Note: ৭ দিনের</span><span>ডিসেম্বর ২০২৬</span></div>
         </div>
       </div>
       <div class="login-row">
-        <input id="loginName" type="text" placeholder="তোমার নাম লেখো — যেমন: Ahsan" aria-label="নাম">
-        <button id="loginBtn">Login (ডেমো)</button>
+        <button id="googleLoginBtn">Google দিয়ে Login করো</button>
+        <button id="signOutBtn" style="display:none;background:var(--surface2);color:var(--ink);border:1px solid var(--line)">Sign out</button>
       </div>
-      <p style="color:var(--muted);margin-top:8px;font-size:.9rem">এটি তোমার আলাদা প্রোফাইল পেজ — হোম ফিড থেকে সম্পূর্ণ আলাদা। ডেমোতে লগইন শুধু এই সেশনের জন্য; লাইভ সাইটে Google লগইনে সেভ করা পড়া স্থায়ীভাবে থাকবে।</p>
+      <p style="color:var(--muted);margin-top:8px;font-size:.9rem">এটি তোমার আলাদা প্রোফাইল পেজ — হোম ফিড থেকে সম্পূর্ণ আলাদা। Google দিয়ে লগইন করলে সেভ করা পড়া তোমার অ্যাকাউন্টে স্থায়ীভাবে থাকবে, যেকোনো ডিভাইস থেকে পাবে। পাসওয়ার্ড শুধু Google-এর কাছেই থাকে — এই সাইট কখনো দেখে না।</p>
       <div class="cal-box">
         <div class="cal-head">
           <h3>পড়ার ক্যালেন্ডার</h3>
@@ -509,10 +513,13 @@ html[data-theme="dark"] .search-btn{color:#0b0f0c}
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ============ Utilities ============ */
 var toastEl = document.getElementById('toast');
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(function(){toastEl.classList.remove('show')},2400); }
+var BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bnNum(n){ if(window.__enLang) return String(n); return String(n).split('').map(function(c){ return /\d/.test(c) ? BN_DIGITS[+c] : c; }).join(''); }
 function lev(a,b){ var m=a.length,n=b.length; if(!m) return n; if(!n) return m; var prev=[],cur=[],i,j; for(j=0;j<=n;j++) prev[j]=j; for(i=1;i<=m;i++){ cur[0]=i; for(j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } var t=prev; prev=cur; cur=t; } return prev[n]; }
 function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
 
@@ -550,7 +557,7 @@ var saved = new Map();
 function renderSaved(){
   var list = document.getElementById('savedList');
   var count = document.getElementById('saveCount');
-  count.textContent = saved.size; count.style.display = saved.size ? 'grid' : 'none'; var st=document.getElementById('statSaved'); if(st) st.textContent='সেভ করা: '+bnNum(saved.size)+'টি';
+  count.textContent = saved.size; count.style.display = saved.size ? 'grid' : 'none'; var st=document.getElementById('statSaved'); if(st) st.textContent = window.__enLang ? ('Saved: '+saved.size) : ('সেভ করা: '+bnNum(saved.size)+'টি');
   if(!saved.size){ list.innerHTML = '<p class="empty">এখনো কিছু সেভ করোনি। যেকোনো কার্ডে Save চাপো — এখানে এসে জমবে।</p>'; return; }
   list.innerHTML = '';
   saved.forEach(function(v,k){
@@ -571,8 +578,8 @@ function syncSaveButtons(){
   });
 }
 function toggleSave(id, title, cat, silent){
-  if(saved.has(id)){ saved.delete(id); if(!silent) toast('সেভ থেকে সরানো হয়েছে'); }
-  else { saved.set(id,{title:title,cat:cat}); if(!silent) toast('প্রোফাইলে সেভ হয়েছে'); }
+  if(saved.has(id)){ saved.delete(id); cloudRemoveSave(id); if(!silent) toast('সেভ থেকে সরানো হয়েছে'); }
+  else { saved.set(id,{title:title,cat:cat}); cloudAddSave(id,title,cat); if(!silent) toast('প্রোফাইলে সেভ হয়েছে'); }
   renderSaved(); syncSaveButtons();
 }
 function bindSaveButtons(scope){
@@ -583,12 +590,69 @@ function bindSaveButtons(scope){
 }
 bindSaveButtons(document);
 
-/* Demo login (in-session only) */
-document.getElementById('loginBtn').addEventListener('click', function(){
-  var name = document.getElementById('loginName').value.trim();
-  if(!name){ toast('আগে তোমার নামটা লেখো'); return; }
-  document.getElementById('loginState').textContent = 'স্বাগতম, ' + name + ' (ডেমো লগইন — এই সেশনের জন্য)';
-  toast('স্বাগতম, ' + name + '! তোমার প্রতিদিনের নোট ক্যালেন্ডারে জমা আছে');
+/* ============ Google Login (Supabase) + cloud saves ============ */
+var SB_URL = 'https://blohdizekkjyvknbqutl.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsb2hkaXpla2tqeXZrbmJxdXRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjMyNjAsImV4cCI6MjA5NTQzOTI2MH0.bjXORLah3GHhISU9GpKONgCpKx4kwbXY1py7Kozbs4Q';
+var sb = null, currentUser = null;
+try { if(window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch(e){ sb = null; }
+function setLoginUI(){
+  var st = document.getElementById('loginState');
+  var gl = document.getElementById('googleLoginBtn');
+  var so = document.getElementById('signOutBtn');
+  var av = document.getElementById('avatarBox');
+  if(currentUser){
+    var nm = (currentUser.user_metadata && (currentUser.user_metadata.full_name || currentUser.user_metadata.name)) || currentUser.email || '';
+    st.textContent = 'স্বাগতম, ' + nm;
+    if(gl) gl.style.display = 'none';
+    if(so) so.style.display = '';
+    var pic = currentUser.user_metadata && currentUser.user_metadata.avatar_url;
+    if(av && pic){ av.innerHTML = ''; var im = document.createElement('img'); im.src = pic; im.alt = ''; im.style.width = '100%'; im.style.height = '100%'; im.style.objectFit = 'cover'; im.style.borderRadius = '50%'; av.appendChild(im); }
+  } else {
+    st.textContent = 'লগইন করা হয়নি';
+    if(gl) gl.style.display = '';
+    if(so) so.style.display = 'none';
+  }
+}
+function cloudAddSave(id, title, cat){
+  if(!sb || !currentUser) return;
+  sb.from('youknow_saves').upsert({ user_id: currentUser.id, item_id: id, title: title, section: cat || '' }).then(function(){}, function(){});
+}
+function cloudRemoveSave(id){
+  if(!sb || !currentUser) return;
+  sb.from('youknow_saves').delete().eq('user_id', currentUser.id).eq('item_id', id).then(function(){}, function(){});
+}
+function loadCloudSaves(){
+  if(!sb || !currentUser) return;
+  sb.from('youknow_saves').select('item_id,title,section').eq('user_id', currentUser.id).then(function(res){
+    if(res && res.data){
+      res.data.forEach(function(r){ if(!saved.has(r.item_id)) saved.set(r.item_id, { title: r.title, cat: r.section }); });
+      renderSaved(); syncSaveButtons();
+    }
+  }, function(){});
+}
+if(sb){
+  sb.auth.getSession().then(function(res){
+    var s = res && res.data ? res.data.session : null;
+    currentUser = s ? s.user : null;
+    setLoginUI(); if(currentUser) loadCloudSaves();
+  });
+  sb.auth.onAuthStateChange(function(ev, session){
+    currentUser = session ? session.user : null;
+    setLoginUI(); if(currentUser) loadCloudSaves();
+  });
+}
+var glBtn = document.getElementById('googleLoginBtn');
+if(glBtn) glBtn.addEventListener('click', function(){
+  if(!sb){ toast('Login লোড হয়নি — পেজটা একবার Refresh করে আবার চেষ্টা করো'); return; }
+  sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
+});
+var soBtn = document.getElementById('signOutBtn');
+if(soBtn) soBtn.addEventListener('click', function(){
+  if(!sb) return;
+  sb.auth.signOut().then(function(){
+    currentUser = null; saved.clear(); renderSaved(); syncSaveButtons(); setLoginUI();
+    toast('Sign out হয়েছে');
+  });
 });
 
 /* ============ Theme (fix: switching theme never hides cards) ============ */
@@ -606,10 +670,345 @@ themeBtn.addEventListener('click', function(){
   });
   toast(cur==='dark' ? 'Day মোড — সব কার্ড আগের মতোই আছে' : 'Night মোড — সব কার্ড আগের মতোই আছে');
 });
+/* ============ EN / বাংলা — full interface translation ============ */
+window.__enLang = false;
+var I18N = {
+'সবার জন্য জ্ঞান':'Knowledge for everyone',
+'ইতিহাস':'History','বাংলাদেশ':'Bangladesh','বিশ্ব':'World','ফ্রি সহায়ক':'Free Assistant',
+'খুঁজুন':'Search','মুক্তিযুদ্ধ':'Liberation War','সংবিধান':'Constitution','নদী ও ভূগোল':'Rivers & Geography','জাতিসংঘ':'United Nations',
+'← হোমে ফিরে যাও':'← Back to home','আজ একনজরে':'Today at a Glance','নতুন করে দেখো':'Refresh',
+'সাম্প্রতিক ঘটনাবলি':'Live Current Affairs',
+'প্রতিদিনের বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ ঘটনা — সবার জন্য। কর্নারের রিফ্রেশ বোতাম চাপলে নতুন কার্ড আসবে।':'Important daily events from Bangladesh and the world — for everyone. Tap the corner refresh button for new cards.',
+'বাংলাদেশ · সাম্প্রতিক':'Bangladesh · Recent','সাম্প্রতিক বাংলাদেশ — যেভাবে পড়বে':'Recent Bangladesh — how to study it',
+'গত ৬–১২ মাসের জাতীয় ঘটনা, নতুন নিয়োগ ও পদ, জাতীয় পুরস্কার, বড় প্রকল্পের অগ্রগতি, খেলাধুলার ফল — তারিখসহ নোট করো। “সম্প্রতি…” ঘটনাগুলো জানতে এখান থেকেই শুরু করো।':'Note down national events of the last 6–12 months, new appointments and posts, national awards, progress of big projects and sports results — with dates. Start here for everything “recent”.',
+'প্রতিদিন আপডেট হবে':'Updated daily','বিশ্ব · সাম্প্রতিক':'World · Recent','সাম্প্রতিক বিশ্ব — যেভাবে পড়বে':'Recent World — how to study it',
+'আন্তর্জাতিক সম্মেলন, নতুন রাষ্ট্রপ্রধান, যুদ্ধ ও শান্তিচুক্তি, Nobel ও বড় পুরস্কার, বিশ্বকাপ-অলিম্পিকের ফল — দেশের নামের সঙ্গে ঘটনা জুড়ে মনে রাখো, শুধু ঘটনা মুখস্থ কোরো না।':'International summits, new heads of state, wars and peace deals, Nobel and other big awards, World Cup and Olympic results — remember each event together with its country, do not just memorise the event alone.',
+'Daily GK · আজকের':'Daily GK · Today','আজকের ৩টি মনে রাখার মতো তথ্য':'3 facts to remember today',
+'১) বাংলাদেশের সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২, কার্যকর ১৬ ডিসেম্বর ১৯৭২। ২) SAARC-এর সদর দপ্তর নেপালের কাঠমান্ডুতে। ৩) পদ্মা সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার।':'1) The Constitution of Bangladesh was adopted on 4 November 1972 and came into force on 16 December 1972. 2) The SAARC headquarters is in Kathmandu, Nepal. 3) The Padma Bridge is 6.15 km long.',
+'বাংলাদেশ · অর্থনীতি':'Bangladesh · Economy','আজকের ফোকাস: রপ্তানি ও রেমিট্যান্স':'Today’s focus: Exports & remittance',
+'তৈরি পোশাক (RMG) বাংলাদেশের প্রধান রপ্তানি খাত, আর প্রবাসী আয় (রেমিট্যান্স) অর্থনীতির দ্বিতীয় বড় স্তম্ভ। দুটোর সর্বশেষ পরিসংখ্যান সাম্প্রতিক প্রশ্নে বারবার আসে — সংখ্যাটা মাস ধরে নোট রাখো।':'Readymade garments (RMG) are Bangladesh’s main export sector, and remittance is the second pillar of the economy. The latest figures for both keep appearing in recent-affairs questions — note the numbers month by month.',
+'আজকের ফোকাস':'Today’s focus','বিশ্ব · পরিবেশ':'World · Environment','আজকের ফোকাস: জলবায়ু সম্মেলন (COP)':'Today’s focus: Climate summit (COP)',
+'প্রতি বছর জাতিসংঘের জলবায়ু সম্মেলন (COP) বসে — কোন দেশে বসছে, কী সিদ্ধান্ত হলো, বাংলাদেশের অবস্থান কী — এই তিনটা জানলেই সাম্প্রতিক পরিবেশ-প্রশ্নের উত্তর তৈরি।':'The UN climate summit (COP) is held every year — which country hosts it, what was decided, and what Bangladesh’s position is. Know these three and recent environment questions are covered.',
+'খেলা · সাম্প্রতিক':'Sports · Recent','আজকের ফোকাস: ক্রীড়াঙ্গন':'Today’s focus: Sports arena',
+'বাংলাদেশ ক্রিকেট দলের সিরিজ ফল, ফুটবলে SAFF টুর্নামেন্ট, অলিম্পিক ও এশিয়ান গেমসে পদক — খেলার সাম্প্রতিক তথ্য GK-র নিয়মিত অংশ। বিজয়ী দল + টুর্নামেন্টের নাম একসঙ্গে মনে রাখো।':'Bangladesh cricket series results, the SAFF football tournament, medals at the Olympics and Asian Games — recent sports facts are a regular part of GK. Remember the winning team together with the tournament name.',
+'Daily GK · নোট':'Daily GK · Note','আজকের বিস্তারিত নোট: জাতীয় প্রতীক ও পরিচিতি':'Today’s detailed note: National symbols & identity',
+'জাতীয় ফল কাঁঠাল, ফুল শাপলা, পাখি দোয়েল, মাছ ইলিশ':'National fruit jackfruit, flower water lily (shapla), bird magpie robin (doyel), fish hilsa',
+'জাতীয় সংগীতের প্রথম ১০ লাইন গৃহীত; রচয়িতা রবীন্দ্রনাথ ঠাকুর':'The first 10 lines of the national anthem are adopted; written by Rabindranath Tagore',
+'জাতীয় পতাকার অনুপাত ১০:৬; সবুজের মাঝে লাল বৃত্ত সামান্য বামে':'The national flag’s ratio is 10:6; the red disc on green sits slightly to the left',
+'সাম্প্রতিক · প্রযুক্তি':'Recent · Technology','আজকের নোট: ডিজিটাল বাংলাদেশ ও ICT':'Today’s note: Digital Bangladesh & ICT',
+'বাংলাদেশের প্রথম স্যাটেলাইট: বঙ্গবন্ধু স্যাটেলাইট-১ (উৎক্ষেপণ ২০১৮)':'Bangladesh’s first satellite: Bangabandhu Satellite-1 (launched 2018)',
+'সাবমেরিন কেবলে বাংলাদেশ যুক্ত হয় ২০০৬ সালে':'Bangladesh joined the submarine cable network in 2006',
+'মোবাইল ব্যাংকিং ও ডিজিটাল সেবা সাম্প্রতিক GK-র নিয়মিত টপিক':'Mobile banking and digital services are regular topics in recent GK',
+'বিশ্ব · সাম্প্রতিক নোট':'World · Recent note','আজকের নোট: বিশ্বের বড় ঘটনা যেভাবে নোট করবে':'Today’s note: How to note big world events',
+'ঘটনা + দেশ + তারিখ — এই তিনটা একসঙ্গে লিখে রাখো':'Event + country + date — always write these three together',
+'সম্মেলনের নামের পাশে আয়োজক শহরটা অবশ্যই লেখো':'Always write the host city beside the summit’s name',
+'পুরস্কার পেলে বিজয়ীর দেশটাও নোট করো — প্রশ্ন সেখান থেকেই আসে':'When someone wins an award, note their country too — questions come from exactly that',
+'বাংলাদেশ বিষয়াবলি':'Bangladesh Affairs',
+'সাধারণ জ্ঞানের সবচেয়ে বড় অংশ। ইতিহাস, ভূগোল, সংবিধান, অর্থনীতি — প্রতিটা মডিউলে বিষয় ধরে ধরে সাজানো।':'The biggest part of general knowledge. History, geography, the constitution, the economy — organised topic by topic in every module.',
+'মডিউল ১ · ইতিহাস':'Module 1 · History','প্রাচীন বাংলা থেকে ব্রিটিশ আমল':'From ancient Bengal to the British period',
+'মৌর্য, গুপ্ত, পাল ও সেন আমল':'Maurya, Gupta, Pala and Sena periods','সুলতানি ও মুঘল শাসন, বারো ভূঁইয়া':'Sultanate and Mughal rule, the Baro Bhuiyans',
+'পলাশীর যুদ্ধ ১৭৫৭, ছিয়াত্তরের মন্বন্তর':'Battle of Plassey 1757, the Famine of 1770','সিপাহি বিদ্রোহ ১৮৫৭, বঙ্গভঙ্গ ১৯০৫':'Sepoy Mutiny 1857, Partition of Bengal 1905',
+'মডিউল ২ · মুক্তিযুদ্ধ':'Module 2 · Liberation War','ভাষা আন্দোলন থেকে মুক্তিযুদ্ধ':'From the Language Movement to the Liberation War',
+'ভাষা আন্দোলন ১৯৫২, যুক্তফ্রন্ট নির্বাচন ১৯৫৪':'Language Movement 1952, United Front election 1954',
+'ছয় দফা ১৯৬৬, গণঅভ্যুত্থান ১৯৬৯':'Six Points 1966, Mass Uprising 1969','নির্বাচন ১৯৭০, ৭ মার্চের ভাষণ, ২৫ মার্চ':'Election 1970, the 7 March speech, 25 March',
+'মুজিবনগর সরকার, ১১টি সেক্টর, বীরশ্রেষ্ঠ ৭ জন':'Mujibnagar Government, 11 sectors, 7 Bir Sreshtho','বিজয় ১৬ ডিসেম্বর ১৯৭১':'Victory on 16 December 1971',
+'মডিউল ৩ · রাষ্ট্র':'Module 3 · The State','সংবিধান ও শাসনব্যবস্থা':'Constitution & governance',
+'সংবিধান: গৃহীত ১৯৭২, মোট ১৫৩টি অনুচ্ছেদ':'Constitution: adopted 1972, 153 articles in total','রাষ্ট্রের মূলনীতি, মৌলিক অধিকার':'Fundamental principles of the state, fundamental rights',
+'জাতীয় সংসদ, নির্বাহী ও বিচার বিভাগ':'National Parliament, the executive and the judiciary','স্থানীয় সরকার, নির্বাচন কমিশন':'Local government, Election Commission',
+'মডিউল ৪ · ভূগোল':'Module 4 · Geography','ভূগোল, নদী ও জলবায়ু':'Geography, rivers & climate',
+'সীমান্ত, টেটুলিয়া–টেকনাফ, সেন্ট মার্টিন':'Borders, Tetulia–Teknaf, Saint Martin','পদ্মা, মেঘনা, যমুনা, ব্রহ্মপুত্র — উৎপত্তি ও মিলন':'Padma, Meghna, Jamuna, Brahmaputra — origins and confluences',
+'সুন্দরবন, হাওর, চর ও দ্বীপ':'The Sundarbans, haors, chars and islands','বন্যা, ঘূর্ণিঝড় ও জলবায়ু পরিবর্তন':'Floods, cyclones and climate change',
+'মডিউল ৫ · অর্থনীতি':'Module 5 · Economy','অর্থনীতি ও উন্নয়ন':'Economy & development',
+'পোশাক শিল্প (RMG), রেমিট্যান্স, কৃষি':'Garment industry (RMG), remittance, agriculture','পদ্মা সেতু, মেট্রোরেল, রূপপুর বিদ্যুৎকেন্দ্র':'Padma Bridge, Metrorail, Rooppur Power Plant',
+'বাজেট, GDP, মাথাপিছু আয় — ধারণা':'Budget, GDP, per-capita income — the concepts','GI পণ্য: জামদানি, ইলিশ, ফজলি আম':'GI products: Jamdani, hilsa, Fazli mango',
+'মডিউল ৬ · সংস্কৃতি':'Module 6 · Culture','সংস্কৃতি, ক্রীড়া ও পুরস্কার':'Culture, sports & awards',
+'একুশে পদক, স্বাধীনতা পুরস্কার, বাংলা একাডেমি':'Ekushey Padak, Independence Award, Bangla Academy','পহেলা বৈশাখ, মঙ্গল শোভাযাত্রা (UNESCO)':'Pohela Boishakh, Mangal Shobhajatra (UNESCO)',
+'ক্রিকেট, ফুটবল — বাংলাদেশের অর্জন':'Cricket, football — Bangladesh’s achievements','উপজাতি ও ক্ষুদ্র নৃগোষ্ঠী, জাদুঘর, ঐতিহ্য':'Indigenous communities, museums, heritage',
+'মডিউল ৭ · মুক্তিযুদ্ধ':'Module 7 · Liberation War','মুক্তিযুদ্ধের সেক্টর ও বীরত্ব খেতাব':'Liberation War sectors & gallantry awards',
+'দেশ ভাগ হয়েছিল ১১টি সেক্টরে; সেক্টর কমান্ডারদের নাম ছক করে পড়ো':'The country was divided into 11 sectors; study the sector commanders’ names in a chart',
+'খেতাবের ধাপ: বীরশ্রেষ্ঠ ৭, বীর উত্তম ৬৯, বীর বিক্রম ১৭৫, বীর প্রতীক ৪২৬ জন':'Award tiers: Bir Sreshtho 7, Bir Uttom 69, Bir Bikrom 175, Bir Protik 426',
+'একমাত্র বিদেশি বীর প্রতীক: উইলিয়াম ওডারল্যান্ড (নেদারল্যান্ডস)':'The only foreign Bir Protik: William Ouderland (Netherlands)',
+'মডিউল ৮ · জাতীয়':'Module 8 · National','জাতীয় দিবস ও স্মারক তারিখ':'National days & memorable dates',
+'২১ ফেব্রুয়ারি: শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস':'21 February: Martyrs’ Day & International Mother Language Day',
+'২৬ মার্চ: স্বাধীনতা দিবস; ১৬ ডিসেম্বর: বিজয় দিবস':'26 March: Independence Day; 16 December: Victory Day',
+'১৪ ডিসেম্বর: শহিদ বুদ্ধিজীবী দিবস; ১৫ আগস্ট: জাতীয় শোক দিবস':'14 December: Martyred Intellectuals Day; 15 August: National Mourning Day',
+'৭ মার্চ: ঐতিহাসিক ভাষণ দিবস (UNESCO স্বীকৃত)':'7 March: Historic Speech Day (UNESCO recognised)',
+'মডিউল ৯ · স্থাপনা':'Module 9 · Landmarks','ঐতিহাসিক স্থান ও স্থাপত্য':'Historical places & architecture',
+'ষাট গম্বুজ মসজিদ, বাগেরহাট — খান জাহান আলী (UNESCO ঐতিহ্য)':'Sixty Dome Mosque, Bagerhat — Khan Jahan Ali (UNESCO heritage)',
+'পাহাড়পুর বৌদ্ধ বিহার, নওগাঁ — পাল আমলের সোমপুর মহাবিহার':'Paharpur Buddhist Vihara, Naogaon — Somapura Mahavihara of the Pala period',
+'লালবাগ কেল্লা, ঢাকা — মুঘল আমল; ময়ূর সিংহাসনের গল্প':'Lalbagh Fort, Dhaka — Mughal period; the tale of the Peacock Throne',
+'আহসান মঞ্জিল — নবাবদের প্রাসাদ, বুড়িগঙ্গার তীরে':'Ahsan Manzil — the Nawabs’ palace, on the bank of the Buriganga',
+'মডিউল ১০ · প্রশাসন':'Module 10 · Administration','বিভাগ, জেলা ও স্থানীয় সরকার':'Divisions, districts & local government',
+'বাংলাদেশে বিভাগ ৮টি, জেলা ৬৪টি, উপজেলা ৪৯৫টি (সর্বশেষ হালনাগাদ দেখো)':'Bangladesh has 8 divisions, 64 districts and 495 upazilas (check the latest update)',
+'সবচেয়ে বড় জেলা আয়তনে রাঙ্গামাটি; জনসংখ্যায় ঢাকা':'Largest district by area: Rangamati; by population: Dhaka',
+'সিটি করপোরেশন ১২টি; সবচেয়ে নতুন ময়মনসিংহ বিভাগ (২০১৫)':'12 city corporations; the newest division is Mymensingh (2015)',
+'মডিউল ১১ · কৃষি':'Module 11 · Agriculture','কৃষি, মৎস্য ও প্রাণিসম্পদ':'Agriculture, fisheries & livestock',
+'ধান উৎপাদনে বাংলাদেশ বিশ্বে তৃতীয় সারির দেশ':'Bangladesh ranks among the top three rice-producing countries in the world',
+'ইলিশ উৎপাদনে বাংলাদেশ বিশ্বে প্রথম; ইলিশ GI পণ্য':'Bangladesh is first in the world in hilsa production; hilsa is a GI product',
+'পাট একসময়ের “সোনালি আঁশ” — এখনো প্রধান অর্থকরী ফসল':'Jute was once the “golden fibre” — still a major cash crop',
+'চা বাগান: সিলেট ও চট্টগ্রাম; প্রথম চা বাগান মালনীছড়া (১৮৫৪)':'Tea gardens: Sylhet & Chattogram; the first tea garden was Malnicherra (1854)',
+'মডিউল ১২ · ব্যক্তিত্ব':'Module 12 · Personalities','বাংলাদেশের বিখ্যাত ব্যক্তিত্ব':'Famous personalities of Bangladesh',
+'কাজী নজরুল ইসলাম — জাতীয় কবি; রবীন্দ্রনাথ — দুই দেশের জাতীয় সংগীতের রচয়িতা':'Kazi Nazrul Islam — the national poet; Rabindranath — writer of two countries’ national anthems',
+'বেগম রোকেয়া — নারী শিক্ষার পথিকৃৎ; “সুলতানার স্বপ্ন”':'Begum Rokeya — pioneer of women’s education; “Sultana’s Dream”',
+'ড. মুহাম্মদ ইউনূস — গ্রামীণ ব্যাংক, Nobel শান্তি পুরস্কার ২০০৬':'Dr Muhammad Yunus — Grameen Bank, Nobel Peace Prize 2006',
+'স্যার জগদীশচন্দ্র বসু — বেতার তরঙ্গ ও উদ্ভিদবিজ্ঞান':'Sir Jagadish Chandra Bose — radio waves and plant science'
+};
+
+Object.assign(I18N, {
+'আন্তর্জাতিক বিষয়াবলি':'International Affairs',
+'বিশ্বের মানচিত্র, সংস্থা আর ইতিহাস — এই তিনটা ধরতে পারলেই আন্তর্জাতিক GK সহজ হয়ে যায়।':'The world map, organisations and history — grasp these three and international GK becomes easy.',
+'মডিউল ৭ · বিশ্ব ভূগোল':'Module 7 · World Geography','মহাদেশ, দেশ, রাজধানী, মুদ্রা':'Continents, countries, capitals, currencies',
+'মহাদেশ ও মহাসাগর, প্রণালি ও খাল (সুয়েজ, পানামা)':'Continents and oceans, straits and canals (Suez, Panama)',
+'দেশ–রাজধানী–মুদ্রা–পার্লামেন্টের নাম':'Country–capital–currency–parliament names','বিখ্যাত নদী, পর্বত, মরুভূমি, উপনাম':'Famous rivers, mountains, deserts, nicknames',
+'সীমান্ত রেখা: র‌্যাডক্লিফ, ডুরান্ড, ম্যাকমোহন':'Border lines: Radcliffe, Durand, McMahon',
+'মডিউল ৮ · সংস্থা':'Module 8 · Organisations','আন্তর্জাতিক সংস্থা ও জোট':'International organisations & alliances',
+'জাতিসংঘ (UN): প্রতিষ্ঠা ১৯৪৫, সদর দপ্তর নিউইয়র্ক':'United Nations (UN): founded 1945, headquarters New York',
+'World Bank, IMF, WTO — কাজ ও সদর দপ্তর':'World Bank, IMF, WTO — functions and headquarters',
+'মডিউল ৯ · বিশ্ব ইতিহাস':'Module 9 · World History','সভ্যতা, যুদ্ধ ও বিপ্লব':'Civilisations, wars & revolutions',
+'মেসোপটেমিয়া, মিশর, সিন্ধু, গ্রিক ও রোমান সভ্যতা':'Mesopotamian, Egyptian, Indus, Greek and Roman civilisations',
+'প্রথম বিশ্বযুদ্ধ (১৯১৪–১৮), দ্বিতীয় বিশ্বযুদ্ধ (১৯৩৯–৪৫)':'First World War (1914–18), Second World War (1939–45)',
+'স্নায়ুযুদ্ধ (Cold War), বার্লিন দেয়ালের পতন ১৯৮৯':'Cold War, fall of the Berlin Wall 1989','ফরাসি বিপ্লব ১৭৮৯, রুশ বিপ্লব ১৯১৭':'French Revolution 1789, Russian Revolution 1917',
+'মডিউল ১০ · পুরস্কার ও বিজ্ঞান':'Module 10 · Awards & Science','পুরস্কার, বিজ্ঞান ও পরিবেশ':'Awards, science & environment',
+'Nobel Prize: শুরু ১৯০১, ৬টি ক্ষেত্র':'Nobel Prize: started 1901, 6 fields','সাধারণ বিজ্ঞান ও ICT-র বেসিক ধারণা':'Basic concepts of general science and ICT',
+'জলবায়ু সম্মেলন (COP), Paris Agreement':'Climate summit (COP), Paris Agreement',
+'মডিউল ১১ · চুক্তি':'Module 11 · Treaties','বিখ্যাত চুক্তি ও সম্মেলন':'Famous treaties & conferences',
+'ভার্সাই চুক্তি ১৯১৯, প্যারিস শান্তি চুক্তি':'Treaty of Versailles 1919, Paris Peace Treaty',
+'তাসখন্দ, সিমলা, গঙ্গার পানি বণ্টন চুক্তি ১৯৯৬':'Tashkent, Shimla, Ganges water-sharing treaty 1996','পার্বত্য চট্টগ্রাম শান্তিচুক্তি ১৯৯৭':'Chittagong Hill Tracts Peace Accord 1997',
+'জেনেভা কনভেনশন, NPT':'Geneva Conventions, NPT','বিখ্যাত ব্যক্তি ও বই':'Famous people & books',
+'বিশ্বনেতা, বিজ্ঞানী, সাহিত্যিক — কে কোন দেশের':'World leaders, scientists, writers — who is from which country',
+'বিখ্যাত বই ও লেখক (বাংলাদেশ ও বিশ্ব)':'Famous books and authors (Bangladesh & the world)','বিখ্যাত উক্তি ও স্লোগান':'Famous quotes and slogans','আবিষ্কার ও আবিষ্কারক':'Inventions and inventors',
+'মডিউল ১৩ · মহাদেশ':'Module 13 · Continents','মহাদেশ ও মহাসাগর এক নজরে':'Continents & oceans at a glance',
+'সবচেয়ে বড় মহাদেশ এশিয়া; সবচেয়ে ছোট ওশেনিয়া':'The largest continent is Asia; the smallest is Oceania',
+'সবচেয়ে বড় মহাসাগর প্রশান্ত; গভীরতম মারিয়ানা খাত':'The largest ocean is the Pacific; the deepest is the Mariana Trench',
+'আফ্রিকা: ৫৪টি দেশ — সবচেয়ে বেশি দেশের মহাদেশ':'Africa: 54 countries — the continent with the most countries',
+'অ্যান্টার্কটিকায় স্থায়ী জনবসতি নেই, শুধু গবেষণা কেন্দ্র':'Antarctica has no permanent population, only research stations',
+'মডিউল ১৪ · রাজধানী':'Module 14 · Capitals','রাজধানী ও মুদ্রার ফাঁদগুলো':'Capital & currency traps',
+'অস্ট্রেলিয়ার রাজধানী ক্যানবেরা — সিডনি নয়':'Australia’s capital is Canberra — not Sydney','তুরস্কের রাজধানী আঙ্কারা — ইস্তাম্বুল নয়':'Türkiye’s capital is Ankara — not Istanbul',
+'কানাডা: অটোয়া; সুইজারল্যান্ডের কার্যত রাজধানী বার্ন':'Canada: Ottawa; Switzerland’s de facto capital is Bern',
+'দক্ষিণ আফ্রিকার রাজধানী তিনটি: প্রিটোরিয়া, কেপ টাউন, ব্লুমফন্টেইন':'South Africa has three capitals: Pretoria, Cape Town, Bloemfontein',
+'মডিউল ১৫ · মহাকাশ':'Module 15 · Space','মহাকাশ ও বিজ্ঞান অভিযান':'Space & science missions',
+'প্রথম মানুষ মহাকাশে: ইউরি গ্যাগারিন (১৯৬১, সোভিয়েত)':'First human in space: Yuri Gagarin (1961, Soviet)','চাঁদে প্রথম পা: নিল আর্মস্ট্রং (২০ জুলাই ১৯৬৯, Apollo 11)':'First step on the Moon: Neil Armstrong (20 July 1969, Apollo 11)',
+'প্রথম কৃত্রিম উপগ্রহ: স্পুটনিক-১ (১৯৫৭)':'First artificial satellite: Sputnik-1 (1957)','বাংলাদেশের প্রথম স্যাটেলাইট: বঙ্গবন্ধু স্যাটেলাইট-১ (২০১৮)':'Bangladesh’s first satellite: Bangabandhu Satellite-1 (2018)',
+'মডিউল ১৬ · ঐতিহ্য':'Module 16 · Heritage','বিশ্ব ঐতিহ্য ও বিখ্যাত স্থান':'World heritage & famous places',
+'বাংলাদেশের UNESCO ঐতিহ্য: ষাট গম্বুজ মসজিদ, পাহাড়পুর, সুন্দরবন':'Bangladesh’s UNESCO heritage: Sixty Dome Mosque, Paharpur, the Sundarbans',
+'চীনের মহাপ্রাচীর — দৈর্ঘ্য প্রায় ২১ হাজার কিমি':'The Great Wall of China — about 21 thousand km long','তাজমহল নির্মাণ করেন মুঘল সম্রাট শাহজাহান (আগ্রা)':'The Taj Mahal was built by Mughal emperor Shah Jahan (Agra)',
+'আইফেল টাওয়ার: প্যারিস, ১৮৮৯ সালের বিশ্বমেলার জন্য':'Eiffel Tower: Paris, built for the 1889 World’s Fair',
+'মডিউল ১৭ · পরিবেশ':'Module 17 · Environment','পরিবেশ ও জলবায়ুর বেসিক':'Environment & climate basics',
+'প্যারিস চুক্তি ২০১৫ — তাপমাত্রা বৃদ্ধি ১.৫°C-এ রাখার লক্ষ্য':'Paris Agreement 2015 — the goal of keeping warming within 1.5°C',
+'ওজোন স্তর রক্ষায় মন্ট্রিল প্রটোকল (১৯৮৭)':'Montreal Protocol (1987) to protect the ozone layer','বিশ্ব পরিবেশ দিবস: ৫ জুন; ধরিত্রী দিবস: ২২ এপ্রিল':'World Environment Day: 5 June; Earth Day: 22 April',
+'গ্রিনহাউস গ্যাসের প্রধান উৎস: জীবাশ্ম জ্বালানি':'The main source of greenhouse gases: fossil fuels',
+'মডিউল ১৮ · খেলাধুলা':'Module 18 · Sports','বিশ্ব ক্রীড়াঙ্গনের রেকর্ড':'World sports records',
+'আধুনিক অলিম্পিক শুরু ১৮৯৬, এথেন্সে; প্রাচীন অলিম্পিক খ্রিস্টপূর্ব ৭৭৬':'The modern Olympics began in 1896 in Athens; the ancient Olympics in 776 BC',
+'FIFA বিশ্বকাপ শুরু ১৯৩০, উরুগুয়েতে; প্রথম চ্যাম্পিয়ন উরুগুয়ে':'The FIFA World Cup began in 1930 in Uruguay; the first champion was Uruguay',
+'ক্রিকেট বিশ্বকাপ শুরু ১৯৭৫, ইংল্যান্ডে':'The Cricket World Cup began in 1975 in England',
+'সবচেয়ে বেশি অলিম্পিক পদকজয়ী: মাইকেল ফেলপস (সাঁতার, যুক্তরাষ্ট্র)':'The most decorated Olympian: Michael Phelps (swimming, USA)',
+'ইতিহাস — এক লাইনে পুরো গল্প':'History — the whole story in one line',
+'তারিখ মুখস্থ না করে গল্পের ধারাটা ধরো। পরীক্ষায় সাল মিলিয়ে প্রশ্ন আসে বারবার।':'Do not memorise dates — follow the flow of the story. Exams keep asking year-matching questions.',
+'বাংলাদেশের ধারা':'The Bangladesh line','প্রাচীন যুগ':'Ancient period','পাল আমলে বাংলা সাহিত্যের আদি নিদর্শন চর্যাপদ রচিত হয়।':'The Charyapada, the earliest work of Bengali literature, was composed in the Pala period.',
+'পলাশীর যুদ্ধে নবাব সিরাজউদ্দৌলার পতন — ব্রিটিশ শাসনের শুরু।':'The fall of Nawab Siraj-ud-Daulah at Plassey — the start of British rule.',
+'ভাষা আন্দোলন — ২১ ফেব্রুয়ারি শহিদ হন সালাম, বরকত, রফিক, জব্বারসহ অনেকে।':'The Language Movement — Salam, Barkat, Rafiq, Jabbar and others were martyred on 21 February.',
+'যুক্তফ্রন্টের জয়, বঙ্গবন্ধুর ছয় দফা, গণঅভ্যুত্থানে আইয়ুব খানের পতন।':'United Front’s victory, Bangabandhu’s Six Points, and the fall of Ayub Khan in the mass uprising.',
+'নির্বাচনে আওয়ামী লীগের নিরঙ্কুশ জয়, ৭ মার্চের ভাষণ, ৯ মাসের মুক্তিযুদ্ধ শেষে ১৬ ডিসেম্বর বিজয়।':'The Awami League’s landslide election win, the 7 March speech, and victory on 16 December after nine months of Liberation War.',
+'সংবিধান কার্যকর — স্বাধীন বাংলাদেশের রাষ্ট্রীয় যাত্রা আনুষ্ঠানিকভাবে শুরু।':'The Constitution comes into force — independent Bangladesh’s state journey formally begins.',
+'বিশ্বের ধারা':'The world line','প্রাচীন সভ্যতা':'Ancient civilisations',
+'মেসোপটেমিয়া, মিশর, সিন্ধু ও চীনা সভ্যতা — নদীর তীরে গড়ে ওঠা প্রথম নগরজীবন।':'Mesopotamian, Egyptian, Indus and Chinese civilisations — the first urban life, built on river banks.',
+'ফরাসি বিপ্লব দেয় “স্বাধীনতা, সাম্য, ভ্রাতৃত্ব”; রুশ বিপ্লবে জারতন্ত্রের পতন।':'The French Revolution gave “Liberty, Equality, Fraternity”; the Russian Revolution ended Tsarist rule.',
+'প্রথম বিশ্বযুদ্ধ — শেষে League of Nations গঠিত হয়।':'The First World War — the League of Nations was formed at its end.',
+'দ্বিতীয় বিশ্বযুদ্ধ — ১৯৪৫ সালে প্রতিষ্ঠিত হয় জাতিসংঘ।':'The Second World War — the United Nations was founded in 1945.',
+'স্নায়ুযুদ্ধের যুগ — যুক্তরাষ্ট্র বনাম সোভিয়েত ইউনিয়ন; ১৯৯১ সালে সোভিয়েত ইউনিয়নের পতন।':'The Cold War era — USA vs the Soviet Union; the Soviet Union fell in 1991.',
+'আজকের বিশ্ব':'Today’s world','জলবায়ু, প্রযুক্তি আর বহুমেরু রাজনীতি — সাম্প্রতিক অংশে প্রতিদিন যোগ হচ্ছে।':'Climate, technology and multipolar politics — added to the recent section every day.',
+'বিশ্ব ইতিহাস — বিস্তারিত':'World History — in detail','শুধু এই পেজেই পাবে — বিশ্বযুদ্ধ, বিপ্লব আর সভ্যতার পূর্ণাঙ্গ কার্ড।':'Only on this page — full cards on world wars, revolutions and civilisations.',
+'বিশ্বযুদ্ধ · ১৯৩৯–১৯৪৫':'World War · 1939–1945','দ্বিতীয় বিশ্বযুদ্ধ (World War II)':'Second World War (World War II)',
+'শুরু: ১ সেপ্টেম্বর ১৯৩৯ — জার্মানি পোল্যান্ড আক্রমণ করে':'Began: 1 September 1939 — Germany invaded Poland',
+'অক্ষশক্তি: জার্মানি (হিটলার), ইতালি (মুসোলিনি), জাপান':'Axis powers: Germany (Hitler), Italy (Mussolini), Japan',
+'মিত্রশক্তি: যুক্তরাজ্য, সোভিয়েত ইউনিয়ন, যুক্তরাষ্ট্র, ফ্রান্স':'Allied powers: United Kingdom, Soviet Union, USA, France',
+'যুক্তরাষ্ট্র যোগ দেয় পার্ল হারবার আক্রমণের পর (৭ ডিসেম্বর ১৯৪১)':'The USA joined after the Pearl Harbor attack (7 December 1941)',
+'হিরোশিমা (৬ আগস্ট ১৯৪৫) ও নাগাসাকিতে (৯ আগস্ট) পারমাণবিক বোমা':'Atomic bombs on Hiroshima (6 August 1945) and Nagasaki (9 August)',
+'শেষ: ২ সেপ্টেম্বর ১৯৪৫ — জাপানের আত্মসমর্পণে':'Ended: 2 September 1945 — with Japan’s surrender','ফল: জাতিসংঘ (UN) প্রতিষ্ঠা ১৯৪৫, স্নায়ুযুদ্ধের শুরু':'Result: the UN founded in 1945, the Cold War began',
+'বিশ্বযুদ্ধ · ১৯১৪–১৯১৮':'World War · 1914–1918','প্রথম বিশ্বযুদ্ধ (World War I)':'First World War (World War I)',
+'তাৎক্ষণিক কারণ: অস্ট্রিয়ার যুবরাজ ফার্দিনান্দ হত্যা (২৮ জুন ১৯১৪, সারায়েভো)':'Immediate cause: assassination of Archduke Ferdinand of Austria (28 June 1914, Sarajevo)',
+'কেন্দ্রীয় শক্তি: জার্মানি, অস্ট্রিয়া-হাঙ্গেরি, অটোমান সাম্রাজ্য':'Central powers: Germany, Austria-Hungary, Ottoman Empire',
+'মিত্রশক্তি: যুক্তরাজ্য, ফ্রান্স, রাশিয়া; পরে যুক্তরাষ্ট্র (১৯১৭)':'Allied powers: UK, France, Russia; later the USA (1917)',
+'শেষ: ১১ নভেম্বর ১৯১৮ — যুদ্ধবিরতি; ভার্সাই চুক্তি ১৯১৯':'Ended: 11 November 1918 — armistice; Treaty of Versailles 1919',
+'ফল: League of Nations (১৯২০), অটোমান ও অস্ট্রো-হাঙ্গেরিয়ান সাম্রাজ্যের পতন':'Result: League of Nations (1920), fall of the Ottoman and Austro-Hungarian empires',
+'স্নায়ুযুদ্ধ · ১৯৪৭–১৯৯১':'Cold War · 1947–1991','স্নায়ুযুদ্ধ (Cold War)':'The Cold War',
+'যুক্তরাষ্ট্র বনাম সোভিয়েত ইউনিয়ন — সরাসরি যুদ্ধ নয়, প্রভাবের লড়াই':'USA vs the Soviet Union — not a direct war, but a struggle for influence',
+'কোরীয় যুদ্ধ (১৯৫০–৫৩), ভিয়েতনাম যুদ্ধ, কিউবার ক্ষেপণাস্ত্র সংকট (১৯৬২)':'Korean War (1950–53), Vietnam War, Cuban Missile Crisis (1962)',
+'বার্লিন দেয়ালের পতন: ৯ নভেম্বর ১৯৮৯':'Fall of the Berlin Wall: 9 November 1989','শেষ: ১৯৯১ সালে সোভিয়েত ইউনিয়নের বিলুপ্তি':'Ended: 1991, with the dissolution of the Soviet Union',
+'বিপ্লব':'Revolutions','ফরাসি বিপ্লব (১৭৮৯) ও রুশ বিপ্লব (১৯১৭)':'French Revolution (1789) & Russian Revolution (1917)',
+'ফরাসি বিপ্লব: স্লোগান “স্বাধীনতা, সাম্য, ভ্রাতৃত্ব”; বাস্তিল দুর্গের পতন ১৪ জুলাই ১৭৮৯':'French Revolution: the slogan “Liberty, Equality, Fraternity”; fall of the Bastille on 14 July 1789',
+'রুশ বিপ্লব: লেনিনের নেতৃত্বে বলশেভিকরা ক্ষমতায়; জারতন্ত্রের পতন':'Russian Revolution: the Bolsheviks took power under Lenin; Tsarist rule fell',
+'শিল্প বিপ্লব: শুরু ইংল্যান্ডে, অষ্টাদশ শতকের শেষভাগে — বাষ্পীয় ইঞ্জিন (জেমস ওয়াট)':'Industrial Revolution: began in England in the late 18th century — the steam engine (James Watt)',
+'সভ্যতা':'Civilisations','প্রাচীন সভ্যতাসমূহ':'Ancient civilisations',
+'মেসোপটেমিয়া: টাইগ্রিস-ইউফ্রেটিসের তীরে; লিখন পদ্ধতি (কিউনিফর্ম) ও হাম্মুরাবির আইন':'Mesopotamia: on the banks of the Tigris-Euphrates; writing system (cuneiform) and Hammurabi’s code',
+'মিশর: নীলনদের তীরে; পিরামিড, হায়ারোগ্লিফ':'Egypt: on the banks of the Nile; pyramids, hieroglyphs',
+'সিন্ধু: হরপ্পা ও মহেঞ্জোদারো — পরিকল্পিত নগর ও নর্দমা ব্যবস্থা':'Indus: Harappa and Mohenjo-daro — planned cities and drainage systems',
+'গ্রিক: গণতন্ত্রের জন্মস্থান এথেন্স; অলিম্পিকের শুরু খ্রিস্টপূর্ব ৭৭৬':'Greek: Athens, the birthplace of democracy; the Olympics began in 776 BC',
+'বাংলাদেশ · গভীরে':'Bangladesh · In depth','মুক্তিযুদ্ধের মূল তারিখগুলো':'Key dates of the Liberation War',
+'৭ মার্চ ১৯৭১: বঙ্গবন্ধুর ঐতিহাসিক ভাষণ, রেসকোর্স ময়দান':'7 March 1971: Bangabandhu’s historic speech, Racecourse Ground',
+'২৫ মার্চ ১৯৭১: অপারেশন সার্চলাইট — গণহত্যার শুরু':'25 March 1971: Operation Searchlight — the genocide began',
+'২৬ মার্চ: স্বাধীনতার ঘোষণা; ১০ এপ্রিল: মুজিবনগর সরকার গঠন, শপথ ১৭ এপ্রিল':'26 March: Declaration of Independence; 10 April: Mujibnagar Government formed, oath on 17 April',
+'১৪ ডিসেম্বর: বুদ্ধিজীবী হত্যা; ১৬ ডিসেম্বর: পাকিস্তানি বাহিনীর আত্মসমর্পণ, বিজয়':'14 December: killing of intellectuals; 16 December: Pakistani forces surrender, Victory',
+'শিল্প বিপ্লব':'Industrial Revolution','শিল্প বিপ্লব (Industrial Revolution)':'Industrial Revolution',
+'শুরু ইংল্যান্ডে, অষ্টাদশ শতকের শেষভাগে':'Began in England in the late 18th century','বাষ্পীয় ইঞ্জিনের উন্নত রূপ দেন জেমস ওয়াট':'James Watt improved the steam engine',
+'কারখানা-ব্যবস্থা, নগরায়ণ ও শ্রমিক শ্রেণির জন্ম':'The factory system, urbanisation and the birth of the working class','রেলপথ ও বাষ্পীয় জাহাজে যাতায়াতে বিপ্লব':'Railways and steamships revolutionised travel',
+'স্বাধীনতা যুদ্ধ':'War of Independence','আমেরিকার স্বাধীনতা যুদ্ধ (১৭৭৬)':'American War of Independence (1776)',
+'স্বাধীনতার ঘোষণা: ৪ জুলাই ১৭৭৬; প্রধান লেখক টমাস জেফারসন':'Declaration of Independence: 4 July 1776; chief author Thomas Jefferson',
+'প্রথম রাষ্ট্রপতি: জর্জ ওয়াশিংটন':'First President: George Washington','বোস্টন টি পার্টি (১৭৭৩) — চায়ের ওপর করের প্রতিবাদ':'Boston Tea Party (1773) — protest against the tea tax',
+'ব্রিটেন স্বীকৃতি দেয় প্যারিস চুক্তিতে (১৭৮৩)':'Britain recognised it in the Treaty of Paris (1783)',
+'সাম্রাজ্য':'Empire','অটোমান সাম্রাজ্য ও তার পতন':'The Ottoman Empire and its fall',
+'প্রতিষ্ঠা প্রায় ১২৯৯; কনস্টান্টিনোপল জয় ১৪৫৩ (সুলতান মেহমেদ)':'Founded around 1299; conquest of Constantinople 1453 (Sultan Mehmed)',
+'সুলতান সুলেমান দ্য ম্যাগনিফিসেন্টের আমলে সর্বোচ্চ বিস্তার':'Reached its greatest extent under Sultan Suleiman the Magnificent',
+'প্রথম বিশ্বযুদ্ধের পর সাম্রাজ্যের অবসান; তুরস্ক প্রজাতন্ত্র ১৯২৩':'The empire ended after the First World War; the Republic of Türkiye in 1923',
+'আধুনিক তুরস্কের প্রতিষ্ঠাতা: মোস্তফা কামাল আতাতুর্ক':'Founder of modern Türkiye: Mustafa Kemal Atatürk',
+'মধ্যযুগ':'Middle Ages','মধ্যযুগের বিশ্ব — বাণিজ্য ও জ্ঞান':'The medieval world — trade & knowledge',
+'সিল্ক রোড: চীন থেকে ইউরোপ পর্যন্ত প্রাচীন বাণিজ্যপথ':'The Silk Road: the ancient trade route from China to Europe',
+'বাগদাদের বায়তুল হিকমাহ — জ্ঞান-বিজ্ঞানের কেন্দ্র':'Baghdad’s Bayt al-Hikmah — a centre of learning and science',
+'ইবনে সিনা, আল-খোয়ারিজমি, ইবনে বতুতার অবদান':'Contributions of Ibn Sina, Al-Khwarizmi and Ibn Battuta',
+'ছাপাখানা: গুটেনবার্গ (প্রায় ১৪৪০) — জ্ঞান ছড়িয়ে পড়ার মোড়':'The printing press: Gutenberg (around 1440) — the turning point in spreading knowledge'
+});
+
+Object.assign(I18N, {
+'বাংলাদেশ — বিস্তারিত নোট':'Bangladesh — detailed notes','শুধু বাংলাদেশ পেজের জন্য — লম্বা করে পড়ার নোট।':'Only for the Bangladesh page — notes for long, deep reading.',
+'পূর্ণাঙ্গ নোট ১':'Full Note 1','মুক্তিযুদ্ধের পূর্ণ টাইমলাইন নোট':'Full timeline note of the Liberation War',
+'২৫ মার্চ ১৯৭১: অপারেশন সার্চলাইট — ঢাকায় গণহত্যা শুরু':'25 March 1971: Operation Searchlight — the genocide began in Dhaka',
+'২৬ মার্চ: স্বাধীনতার ঘোষণা; ১০ এপ্রিল: মুজিবনগর সরকার গঠন, ১৭ এপ্রিল শপথ (মেহেরপুর)':'26 March: Declaration of Independence; 10 April: Mujibnagar Government formed, oath on 17 April (Meherpur)',
+'প্রধানমন্ত্রী তাজউদ্দীন আহমদ; অস্থায়ী রাষ্ট্রপতি সৈয়দ নজরুল ইসলাম':'Prime Minister Tajuddin Ahmad; Acting President Syed Nazrul Islam',
+'মুক্তিবাহিনীর প্রধান সেনাপতি: জেনারেল এম এ জি ওসমানী':'Commander-in-Chief of the Liberation Forces: General M A G Osmani',
+'১৪ ডিসেম্বর: বুদ্ধিজীবী হত্যাকাণ্ড; ১৬ ডিসেম্বর: রেসকোর্স ময়দানে আত্মসমর্পণ, বিজয়':'14 December: killing of intellectuals; 16 December: surrender at the Racecourse Ground, Victory',
+'স্বীকৃতি: ভুটান ও ভারত প্রথম সারিতে (৬ ডিসেম্বর ১৯৭১ ভারত স্বীকৃতি দেয়)':'Recognition: Bhutan and India were first in line (India recognised Bangladesh on 6 December 1971)',
+'পূর্ণাঙ্গ নোট ২':'Full Note 2','সংবিধানের পূর্ণাঙ্গ নোট':'Full note on the Constitution',
+'খসড়া কমিটির প্রধান: ড. কামাল হোসেন; সদস্য ৩৪ জন':'Head of the drafting committee: Dr Kamal Hossain; 34 members',
+'গণপরিষদে পাস: ৪ নভেম্বর ১৯৭২; কার্যকর: ১৬ ডিসেম্বর ১৯৭২':'Passed in the Constituent Assembly: 4 November 1972; in force: 16 December 1972',
+'মোট ১১ ভাগ (Part), ১৫৩ অনুচ্ছেদ, ৭টি তফসিল (মূল কাঠামো)':'11 Parts, 153 articles, 7 schedules (original structure)',
+'জাতীয় সংসদের আসন ৩৫০টি (সাধারণ ৩০০ + সংরক্ষিত নারী ৫০)':'Parliament has 350 seats (300 general + 50 reserved for women)',
+'রাষ্ট্রপতি রাষ্ট্রের প্রধান; প্রধানমন্ত্রী সরকার প্রধান':'The President is head of state; the Prime Minister is head of government',
+'সংশোধনী পাসে লাগে সংসদের দুই-তৃতীয়াংশ ভোট':'An amendment needs a two-thirds vote of Parliament',
+'পূর্ণাঙ্গ নোট ৩':'Full Note 3','ভূগোলের পূর্ণাঙ্গ নোট: নদী ও উপকূল':'Full geography note: rivers & coasts',
+'বাংলাদেশের ওপর দিয়ে প্রবাহিত আন্তর্জাতিক নদী ৫৭টি':'57 international rivers flow through Bangladesh',
+'ব্রহ্মপুত্র কুড়িগ্রাম দিয়ে ঢুকে যমুনা নামে প্রবাহিত':'The Brahmaputra enters through Kurigram and flows as the Jamuna',
+'গঙ্গা রাজশাহী দিয়ে ঢুকে পদ্মা নাম নেয়; ফারাক্কা বাঁধ এই নদীর ওপর':'The Ganges enters through Rajshahi and takes the name Padma; the Farakka Barrage is on this river',
+'মেঘনা: সুরমা-কুশিয়ারা মিলে গঠিত; চাঁদপুরে পদ্মার সঙ্গে মিলন':'Meghna: formed by the Surma-Kushiyara; meets the Padma at Chandpur',
+'কর্ণফুলী: চট্টগ্রামের প্রধান নদী; কাপ্তাই বাঁধ ও জলবিদ্যুৎ কেন্দ্র':'Karnaphuli: Chattogram’s main river; Kaptai dam and hydroelectric plant',
+'উপকূলীয় দ্বীপ: ভোলা (বৃহত্তম), সন্দ্বীপ, হাতিয়া, সেন্ট মার্টিন (একমাত্র প্রবাল দ্বীপ)':'Coastal islands: Bhola (largest), Sandwip, Hatiya, Saint Martin (the only coral island)',
+'পূর্ণাঙ্গ নোট ৪':'Full Note 4','মেগা প্রকল্পের নোট':'Mega project notes',
+'পদ্মা সেতু: দৈর্ঘ্য ৬.১৫ কিমি, উদ্বোধন ২৫ জুন ২০২২, নিজস্ব অর্থায়ন':'Padma Bridge: 6.15 km long, opened 25 June 2022, self-financed',
+'মেট্রোরেল (MRT-6): উত্তরা–মতিঝিল; প্রথম চালু ডিসেম্বর ২০২২':'Metrorail (MRT-6): Uttara–Motijheel; first launched December 2022',
+'কর্ণফুলী টানেল (বঙ্গবন্ধু টানেল): নদীর তলদেশে দক্ষিণ এশিয়ার অন্যতম প্রথম সড়ক টানেল':'Karnaphuli Tunnel (Bangabandhu Tunnel): among South Asia’s first road tunnels under a river',
+'রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র: পাবনা; রাশিয়ার সহায়তায় নির্মাণ':'Rooppur Nuclear Power Plant: Pabna; built with Russian assistance',
+'ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও হযরত শাহজালাল বিমানবন্দরের তৃতীয় টার্মিনাল':'Dhaka Elevated Expressway and the third terminal of Hazrat Shahjalal Airport',
+'বিশ্ব ও ইতিহাস — বিস্তারিত নোট':'World & History — detailed notes','শুধু এই পেজগুলোর জন্য — গভীরে পড়ার নোট।':'Only for these pages — notes for deep reading.',
+'পূর্ণাঙ্গ নোট':'Full Note','প্রাচীন সভ্যতার পূর্ণাঙ্গ নোট':'Full note on ancient civilisations',
+'মেসোপটেমিয়া: “সভ্যতার দোলনা”; জিগুরাত, চাকা ও লিখন পদ্ধতির আবিষ্কার':'Mesopotamia: “the cradle of civilisation”; ziggurats, the wheel and the invention of writing',
+'মিশর: ফারাওদের শাসন; গিজার পিরামিড প্রাচীন সপ্তাশ্চর্যের একমাত্র টিকে থাকা নিদর্শন':'Egypt: rule of the Pharaohs; the Pyramid of Giza is the only surviving ancient wonder',
+'সিন্ধু সভ্যতা: মহেঞ্জোদারোর “গ্রেট বাথ” ও পরিকল্পিত নিষ্কাশন ব্যবস্থা':'Indus civilisation: Mohenjo-daro’s “Great Bath” and planned drainage system',
+'চীনা সভ্যতা: কাগজ, বারুদ, কম্পাস ও ছাপার কৌশলের আবিষ্কার':'Chinese civilisation: inventions of paper, gunpowder, the compass and printing',
+'গ্রিক: দর্শনে সক্রেটিস, প্লেটো, অ্যারিস্টটল; গণিতে পিথাগোরাস':'Greek: Socrates, Plato and Aristotle in philosophy; Pythagoras in mathematics',
+'Nobel Prize-এর পূর্ণাঙ্গ নোট':'Full note on the Nobel Prize',
+'আলফ্রেড নোবেল: ডিনামাইটের আবিষ্কারক, সুইডিশ বিজ্ঞানী':'Alfred Nobel: inventor of dynamite, Swedish scientist',
+'প্রথম প্রদান ১৯০১; শান্তি পুরস্কার দেওয়া হয় অসলোতে, বাকিগুলো স্টকহোমে':'First awarded in 1901; the Peace Prize is given in Oslo, the others in Stockholm',
+'অর্থনীতিতে পুরস্কার শুরু ১৯৬৯ — আনুষ্ঠানিক নাম Sveriges Riksbank Prize':'The Economics prize began in 1969 — officially the Sveriges Riksbank Prize',
+'প্রথম বাঙালি Nobelজয়ী: রবীন্দ্রনাথ ঠাকুর (সাহিত্য, ১৯১৩ — “গীতাঞ্জলি”)':'The first Bengali Nobel laureate: Rabindranath Tagore (Literature, 1913 — “Gitanjali”)',
+'বাংলাদেশ থেকে: ড. মুহাম্মদ ইউনূস ও গ্রামীণ ব্যাংক (শান্তি, ২০০৬)':'From Bangladesh: Dr Muhammad Yunus and Grameen Bank (Peace, 2006)',
+'দুইবার Nobel পেয়েছেন: মেরি কুরি (পদার্থ ও রসায়ন)':'Won the Nobel twice: Marie Curie (Physics and Chemistry)',
+'Fun Facts — You Know':'Fun Facts — You Know','মজার তথ্য মনে থাকে বেশিদিন। আর পরীক্ষায় এগুলোই হঠাৎ প্রশ্ন হয়ে আসে।':'Fun facts stay in memory longer. And these are the ones that suddenly appear as exam questions.',
+'আরেকটা দেখাও →':'Show another →','এটা Save করো':'Save this one',
+'বাংলাদেশের সংবিধানে মোট ১৫৩টি অনুচ্ছেদ আছে — আর এটি কার্যকর হয় বিজয়ের দিনেই, ১৬ ডিসেম্বর ১৯৭২।':'The Constitution of Bangladesh has 153 articles — and it came into force on Victory Day itself, 16 December 1972.',
+'২১ ফেব্রুয়ারি এখন সারা বিশ্বে International Mother Language Day — এই স্বীকৃতি আসে UNESCO থেকে, ১৯৯৯ সালে।':'21 February is now International Mother Language Day worldwide — the recognition came from UNESCO in 1999.',
+'সুন্দরবন বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন — এর প্রায় ৬০% অংশ বাংলাদেশে।':'The Sundarbans is the world’s largest mangrove forest — about 60% of it lies in Bangladesh.',
+'জাতিসংঘের বর্তমান কাঠামোতে নিরাপত্তা পরিষদের স্থায়ী সদস্য মাত্র ৫টি দেশ — যুক্তরাষ্ট্র, যুক্তরাজ্য, ফ্রান্স, রাশিয়া ও চীন।':'In the UN’s present structure, the Security Council has only 5 permanent members — the USA, UK, France, Russia and China.',
+'চর্যাপদ শুধু বাংলা সাহিত্যেরই নয়, বাংলা ভাষারও সবচেয়ে পুরনো নিদর্শন — পাওয়া গিয়েছিল নেপালের রাজদরবারের গ্রন্থাগারে।':'The Charyapada is the oldest specimen not only of Bengali literature but of the Bengali language itself — found in the royal library of Nepal.',
+'পদ্মা সেতু নিজস্ব অর্থায়নে তৈরি — দৈর্ঘ্য ৬.১৫ কিমি, আর এটি দেশের দক্ষিণাঞ্চলের ২১টি জেলাকে সরাসরি যুক্ত করেছে।':'The Padma Bridge was built with the country’s own funding — 6.15 km long, directly connecting 21 southern districts.',
+'Quiz — এখনই যাচাই করো':'Quiz — test yourself now','১০টা প্রশ্ন — ইতিহাস, বাংলাদেশ আর বিশ্ব থেকে। উত্তর বেছে নাও, সঙ্গে সঙ্গে ব্যাখ্যাসহ ফল পাবে।':'10 questions — from history, Bangladesh and the world. Pick an answer and get the result with an explanation right away.',
+'তোমার স্কোর:':'Your score:','· উত্তর দেওয়া শুরু করো':'· Start answering','আবার শুরু করো':'Start again',
+'ভাষা আন্দোলনের শহিদ দিবস কবে পালিত হয়?':'When is the Language Movement Martyrs’ Day observed?',
+'১৯৫২ সালের ২১ ফেব্রুয়ারি মাতৃভাষার জন্য শহিদ হন সালাম, বরকত, রফিক, জব্বার প্রমুখ। দিনটি এখন আন্তর্জাতিক মাতৃভাষা দিবস।':'On 21 February 1952, Salam, Barkat, Rafiq, Jabbar and others were martyred for the mother language. The day is now International Mother Language Day.',
+'বঙ্গবন্ধু শেখ মুজিবুর রহমান ছয় দফা ঘোষণা করেন কত সালে?':'In which year did Bangabandhu Sheikh Mujibur Rahman announce the Six Points?',
+'১৯৬৬ সালে লাহোরে ছয় দফা উত্থাপিত হয় — একে বলা হয় বাঙালির মুক্তির সনদ।':'The Six Points were raised in Lahore in 1966 — they are called the charter of Bengali emancipation.',
+'বাংলাদেশের সংবিধান কার্যকর হয় কবে?':'When did the Constitution of Bangladesh come into force?',
+'সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২, আর কার্যকর হয় ১৬ ডিসেম্বর ১৯৭২ — বিজয় দিবসে।':'The Constitution was adopted on 4 November 1972 and came into force on 16 December 1972 — on Victory Day.',
+'মুক্তিযুদ্ধের সময় বাংলাদেশকে কয়টি সেক্টরে ভাগ করা হয়েছিল?':'Into how many sectors was Bangladesh divided during the Liberation War?',
+'মোট ১১টি সেক্টর ছিল। বীরশ্রেষ্ঠ খেতাব পান ৭ জন।':'There were 11 sectors in total. 7 people received the Bir Sreshtho title.',
+'জাতিসংঘ (UN) প্রতিষ্ঠিত হয় কত সালে?':'In which year was the United Nations (UN) founded?',
+'দ্বিতীয় বিশ্বযুদ্ধের পর ১৯৪৫ সালের ২৪ অক্টোবর জাতিসংঘ প্রতিষ্ঠিত হয়; সদর দপ্তর নিউইয়র্কে।':'After the Second World War, the UN was founded on 24 October 1945; its headquarters is in New York.',
+'SAARC-এর সদর দপ্তর কোথায়?':'Where is the SAARC headquarters?','ঢাকা':'Dhaka','দিল্লি':'Delhi','কাঠমান্ডু':'Kathmandu','কলম্বো':'Colombo',
+'SAARC প্রতিষ্ঠিত হয় ঢাকায় (১৯৮৫), তবে সদর দপ্তর নেপালের কাঠমান্ডুতে। এই ফাঁদটা পরীক্ষায় প্রায়ই আসে!':'SAARC was founded in Dhaka (1985), but its headquarters is in Kathmandu, Nepal. This trap appears in exams often!',
+'চর্যাপদ আবিষ্কার করেন কে?':'Who discovered the Charyapada?','ঈশ্বরচন্দ্র বিদ্যাসাগর':'Ishwar Chandra Vidyasagar','হরপ্রসাদ শাস্ত্রী':'Haraprasad Shastri','রবীন্দ্রনাথ ঠাকুর':'Rabindranath Tagore','দীনেশচন্দ্র সেন':'Dinesh Chandra Sen',
+'১৯০৭ সালে হরপ্রসাদ শাস্ত্রী নেপালের রাজগ্রন্থাগার থেকে চর্যাপদ আবিষ্কার করেন।':'In 1907, Haraprasad Shastri discovered the Charyapada in the royal library of Nepal.',
+'পদ্মা সেতুর দৈর্ঘ্য কত?':'How long is the Padma Bridge?',
+'পদ্মা সেতুর মূল সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার; উদ্বোধন হয় ২৫ জুন ২০২২।':'The main bridge of the Padma Bridge is 6.15 kilometres long; it opened on 25 June 2022.',
+'“Good at” — দক্ষতা বোঝাতে at বসে। Appropriate Preposition-এর এমন ফাঁদ প্রায়ই চোখে পড়ে।':'“Good at” — use “at” for skill. Such Appropriate Preposition traps appear often.',
+'দ্বিতীয় বিশ্বযুদ্ধের সময়কাল কোনটি?':'Which period was the Second World War?',
+'দ্বিতীয় বিশ্বযুদ্ধ ১৯৩৯–১৯৪৫। প্রথম বিশ্বযুদ্ধ ছিল ১৯১৪–১৯১৮ — দুটো গুলিয়ে ফেলা সবচেয়ে সাধারণ ভুল।':'The Second World War was 1939–1945. The First World War was 1914–1918 — mixing the two up is the most common mistake.',
+'ফ্রি সহায়ক — যা জানতে চাও, জিজ্ঞেস করো':'Free Assistant — ask whatever you want to know',
+'দ্বিতীয় বিশ্বযুদ্ধ':'World War II','ছয় দফা কী?':'What are the Six Points?','পদ্মা সেতু':'Padma Bridge','জিজ্ঞেস করো':'Ask',
+'রোজ একটু করে জানা — সহজ রুটিন':'Learning a little every day — an easy routine',
+'পরীক্ষা থাকুক বা না থাকুক, প্রতিদিন অল্প অল্প — জ্ঞান এভাবেই জমে।':'Whether there is an exam or not, a little every day — that is how knowledge builds up.',
+'প্রতিদিন':'Every day','সকাল — সাম্প্রতিক':'Morning — recent affairs',
+'Live Current Affairs অংশ থেকে আজকের ঘটনা + Daily GK-র ৩ তথ্য। ২০ মিনিটই যথেষ্ট — পরীক্ষা না থাকলেও।':'Today’s events from the Live Current Affairs section + the 3 Daily GK facts. 20 minutes is enough — even without an exam.',
+'দুপুর — একটা মডিউল':'Noon — one module','বাংলাদেশ বা বিশ্ব থেকে রোজ একটা করে টপিক শেষ করো, ভালো লাগাগুলো Save করে রাখো।':'Finish one topic a day from Bangladesh or World, and Save the ones you like.',
+'প্রতি সপ্তাহে':'Every week','সাপ্তাহিক — Quiz আর রিভিশন':'Weekly — Quiz and revision',
+'একটা Quiz দাও, তারপর শুধু ভুলগুলো আবার পড়ো। সেভ করা তালিকাটাই তোমার নিজের জ্ঞানের খাতা।':'Take one Quiz, then re-read only your mistakes. Your saved list is your own knowledge notebook.',
+'আমার প্রোফাইল':'My Profile','লগইন করা হয়নি':'Not logged in','Daily Note: ৭ দিনের':'Daily Note: 7 days','ডিসেম্বর ২০২৬':'December 2026',
+'Google দিয়ে Login করো':'Login with Google',
+'এটি তোমার আলাদা প্রোফাইল পেজ — হোম ফিড থেকে সম্পূর্ণ আলাদা। Google দিয়ে লগইন করলে সেভ করা পড়া তোমার অ্যাকাউন্টে স্থায়ীভাবে থাকবে, যেকোনো ডিভাইস থেকে পাবে। পাসওয়ার্ড শুধু Google-এর কাছেই থাকে — এই সাইট কখনো দেখে না।':'This is your separate profile page — completely apart from the home feed. Login with Google and your saved reading stays permanently in your account, available from any device. Your password stays only with Google — this site never sees it.',
+'পড়ার ক্যালেন্ডার':'Reading Calendar','ছোট করো':'Make small','বড় করো':'Make big',
+'ডিসেম্বর ২০২৬ · গোল বিন্দু = ওই তারিখে নোট আছে। তারিখে চাপ দিলে নিচে নোট খুলবে। ডানদিকের বোতামে ক্যালেন্ডার ছোট-বড় করা যায়।':'December 2026 · A round dot means there is a note on that date. Tap a date and the note opens below. Use the button on the right to make the calendar small or big.',
+'সেভ করা পড়া':'Saved Reading','এখনো কিছু সেভ করোনি। যেকোনো কার্ডে Save চাপো — এখানে এসে জমবে।':'You have not saved anything yet. Tap Save on any card — it will collect here.',
+'সেভ করা কার্ডগুলোই তোমার নিজের রিভিশন খাতা — রিভিশনের সময় শুধু এগুলো পড়লেই চলবে।':'Your saved cards are your own revision notebook — at revision time, reading just these is enough.',
+'— এখানকার সব তথ্য সবার পড়ার জন্য — ইতিহাস, বাংলাদেশ, বিশ্ব আর মজার তথ্য।':'— All the information here is for everyone to read — history, Bangladesh, the world and fun facts.',
+'সোম':'Mon','মঙ্গল':'Tue','বুধ':'Wed','বৃহস্পতি':'Thu','শুক্র':'Fri','শনি':'Sat','রবি':'Sun',
+'সংবিধান কার্যকর: ১৬ ডিসেম্বর ১৯৭২':'Constitution in force: 16 December 1972','ছয় দফা ঘোষণা: ১৯৬৬ সাল':'Six Points announced: 1966',
+'জাতিসংঘ প্রতিষ্ঠা: ২৪ অক্টোবর ১৯৪৫':'UN founded: 24 October 1945','আজকের টিপ':'Today’s tip','রোজ একটা করে নতুন তথ্য শেখো — জ্ঞান এভাবেই জমে':'Learn one new fact every day — that is how knowledge builds up',
+'ভূগোল':'Geography','পদ্মা সেতুর দৈর্ঘ্য ৬.১৫ কিমি':'The Padma Bridge is 6.15 km long','বাংলা':'Bangla','চর্যাপদ আবিষ্কার করেন হরপ্রসাদ শাস্ত্রী (১৯০৭)':'Haraprasad Shastri discovered the Charyapada (1907)',
+'সংস্থা':'Organisations','SAARC সদর দপ্তর: কাঠমান্ডু, নেপাল':'SAARC headquarters: Kathmandu, Nepal','পুরস্কার':'Awards','Nobel Prize শুরু হয় ১৯০১ সালে':'The Nobel Prize began in 1901',
+'মুজিবনগর সরকার গঠিত: ১০ এপ্রিল ১৯৭১':'Mujibnagar Government formed: 10 April 1971','বিশ্ব ভূগোল':'World Geography','বিশ্বের দীর্ঘতম নদী: নীলনদ (প্রায় ৬,৬৫০ কিমি)':'The world’s longest river: the Nile (about 6,650 km)',
+'আজ ৫টা নতুন Synonym শেখো':'Learn 5 new synonyms today','অর্থনীতি':'Economy','বাংলাদেশের প্রধান রপ্তানি: তৈরি পোশাক (RMG)':'Bangladesh’s main export: readymade garments (RMG)',
+'Save এই প্রশ্ন':'Save this question','✓ Saved':'✓ Saved','মুছে ফেলো':'Remove'
+});
+Object.assign(I18N, {
+'NATO (১৯৪৯) বনাম Warsaw Pact (১৯৫৫)':'NATO (1949) vs Warsaw Pact (1955)',
+'Oscar, Pulitzer, Booker, অলিম্পিক':'Oscar, Pulitzer, Booker, Olympics',
+'· বুধবার, ২ ডিসেম্বর ২০২৬':'· Wednesday, 2 December 2026',
+'সম্পূর্ণ ফ্রি — কোনো পেইড AI API নয়, খরচ শূন্য। এই সহায়ক শুধু এই সাইটের নিজের নোট থেকেই উত্তর খুঁজে দেয়: ইতিহাস, সংবিধান, বিশ্বযুদ্ধ, নদী-ভূগোল — যেকোনোটা জিজ্ঞেস করো।':'Completely free — no paid AI API, zero cost. This assistant finds answers only from this site’s own notes: history, the constitution, world wars, the Six Points, the Padma Bridge — ask anything, and if it is in the notes, you will get the answer.'
+});
+var __origText = new Map();
+function applyLang(){
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var nodes = [];
+  while(walker.nextNode()){ nodes.push(walker.currentNode); }
+  nodes.forEach(function(n){
+    var raw = n.nodeValue; if(!raw) return;
+    var trimmed = raw.trim(); if(!trimmed) return;
+    if(!__origText.has(n)) __origText.set(n, raw);
+    var orig = __origText.get(n); var ot = orig.trim();
+    if(window.__enLang){
+      if(I18N[ot]){ var nv = orig.replace(ot, I18N[ot]); if(n.nodeValue !== nv) n.nodeValue = nv; }
+      var dv = n.nodeValue.replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); });
+      if(dv !== n.nodeValue) n.nodeValue = dv;
+    } else {
+      if(n.nodeValue !== orig) n.nodeValue = orig;
+    }
+  });
+  var si = document.getElementById('searchInput');
+  if(si) si.placeholder = window.__enLang ? 'Search what you want to know…' : 'যা জানতে চাও খোঁজো…';
+}
+
+/* Keep dynamically rendered content translated while English mode is on */
+var __langBusy = false;
+var __langObs = new MutationObserver(function(){
+  if(!window.__enLang || __langBusy) return;
+  __langBusy = true; applyLang(); __langBusy = false;
+});
+__langObs.observe(document.body, { childList:true, subtree:true, characterData:true });
+
 var bn = true;
 document.getElementById('langBtn').addEventListener('click', function(){
   bn = !bn;
-  toast(bn ? 'বাংলা মোড' : 'English mode (demo — main flavour stays bilingual)');
+  window.__enLang = !bn;
+  renderGlance(); renderQuiz(); renderSaved(); renderCalendar(); renderNote(selectedDay);
+  applyLang();
+  toast(bn ? 'বাংলা মোড' : 'English mode');
 });
 
 /* ============ Glance ============ */
@@ -841,7 +1240,7 @@ renderQuiz(); renderSaved();
 
 /* ============ Profile Daily Notes + Calendar (December 2026) ============ */
 var BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-function bnNum(n){ return String(n).split('').map(function(c){ return /\d/.test(c) ? BN_DIGITS[+c] : c; }).join(''); }
+function bnNum(n){ if(window.__enLang) return String(n); return String(n).split('').map(function(c){ return /\d/.test(c) ? BN_DIGITS[+c] : c; }).join(''); }
 var NOTES = {
   1:{ title:'আজকের নোট — সংবিধান ও রাষ্ট্রের মূলনীতি', color:'#14532d', icon:'',
       intro:'আজকের পড়া: বাংলাদেশের সংবিধানের একদম বেসিক — যেখান থেকে প্রতি বছর প্রশ্ন আসে।',
